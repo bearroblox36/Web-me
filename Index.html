@@ -1,0 +1,44 @@
+html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chào mừng bạn</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center p-6">
+
+    <div class="max-w-md w-full gradient-bg p-8 rounded-3xl shadow-2xl text-center transform transition-all duration-500 hover:scale-105">
+        <!-- Icon -->
+        <div class="mb-6 flex justify-center">
+            <div class="bg-white/20 p-4 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Tiêu đề -->
+        <h1 class="text-3xl font-extrabold mb-4">Chào mừng bạn!</h1>
+        <p class="text-white/80 mb-8 font-light">
+            Chào mừng bạn đã ghé thăm trang web của chúng tôi. Chúng tôi hy vọng bạn có một trải nghiệm tuyệt vời tại đây.
+        </p>
+
+        <!-- Nút hành động -->
+        <button onclick="alert('Cảm ơn bạn đã nhấn nút!')" class="w-full bg-white text-purple-900 font-bold py-3 rounded-xl shadow-lg hover:bg-gray-100 transition duration-300">
+            Khám phá ngay
+        </button>
+
+        <!-- Footer -->
+        <p class="mt-6 text-xs text-white/50">© 2026 Bản quyền thuộc về Hệ thống</p>
+    </div>
+
+</body>
+</html>
+
