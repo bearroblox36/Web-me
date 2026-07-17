@@ -1,44 +1,294 @@
-html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chào mừng bạn</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>⛏️ Minecraft - Thế giới khối vuông</title>
+    <!-- Font Google + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
-        body { font-family: 'Poppins', sans-serif; }
-        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body {
+            background: #1a1a1a;
+            color: #fff;
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        /* ===== BACKGROUND PARTICLES ===== */
+        .particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            background: rgba(255,255,255,0.05);
+            border-radius: 2px;
+            animation: float 20s infinite ease-in-out;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(30,30,30,0.95);
+            backdrop-filter: blur(10px);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 3rem;
+            z-index: 1000;
+            border-bottom: 2px solid #4caf50;
+            transition: 0.3s;
+        }
+        nav .logo {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.5rem;
+            color: #4caf50;
+            text-shadow: 0 0 15px #4caf50;
+        }
+        nav ul { display: flex; list-style: none; gap: 2rem; }
+        nav ul li a {
+            color: #ccc; text-decoration: none;
+            font-weight: 700; font-size: 1.1rem;
+            transition: 0.3s; position: relative;
+        }
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; left: 0; width: 0; height: 2px;
+            background: #4caf50; transition: 0.3s;
+        }
+        nav ul li a:hover { color: #4caf50; }
+        nav ul li a:hover::after { width: 100%; }
+        .menu-toggle { display: none; flex-direction: column; cursor: pointer; }
+        .menu-toggle span { height: 3px; width: 25px; background: #fff; margin: 4px 0; transition: 0.3s; }
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            position: relative; z-index: 1; text-align: center;
+            background: url('https://i.imgur.com/8eM4bZo.jpg') center/cover no-repeat;
+            background-attachment: fixed;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%; background: rgba(0,0,0,0.6);
+        }
+        .hero-content { position: relative; z-index: 2; padding: 2rem; }
+        .hero h1 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 3.5rem; color: #4caf50;
+            text-shadow: 0 0 20px #4caf50, 0 0 40px #2e7d32;
+            margin-bottom: 1rem; animation: glow 2s infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #4caf50, 0 0 40px #2e7d32; }
+            to { text-shadow: 0 0 30px #8bc34a, 0 0 60px #4caf50; }
+        }
+        .hero p { font-size: 1.4rem; margin-bottom: 2rem; color: #ddd; }
+        .btn {
+            display: inline-block; padding: 1rem 2rem;
+            font-size: 1.2rem; font-weight: 700; text-transform: uppercase;
+            border: 2px solid #4caf50; color: #4caf50;
+            background: transparent; text-decoration: none;
+            transition: 0.3s; letter-spacing: 2px;
+        }
+        .btn:hover { background: #4caf50; color: #111; box-shadow: 0 0 20px #4caf50; }
+        /* ===== SECTIONS ===== */
+        section { padding: 5rem 3rem; position: relative; z-index: 1; }
+        .section-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 2rem; text-align: center; color: #4caf50;
+            margin-bottom: 3rem; text-shadow: 0 0 10px #4caf50;
+        }
+        /* ===== FEATURES ===== */
+        .features { background: #222; }
+        .features-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem; max-width: 1200px; margin: 0 auto;
+        }
+        .card {
+            background: #2a2a2a; padding: 2rem; border-radius: 10px;
+            text-align: center; transition: 0.3s; border: 1px solid #333;
+        }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(76,175,80,0.3); }
+        .card i { font-size: 3rem; color: #4caf50; margin-bottom: 1rem; }
+        .card h3 { margin-bottom: 1rem; color: #fff; }
+        .card p { color: #aaa; }
+        /* ===== GALLERY ===== */
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem; max-width: 1200px; margin: 0 auto;
+        }
+        .gallery-grid img {
+            width: 100%; height: 200px; object-fit: cover;
+            border-radius: 8px; transition: 0.3s; border: 2px solid #333;
+        }
+        .gallery-grid img:hover { transform: scale(1.05); border-color: #4caf50; }
+        /* ===== DOWNLOAD SECTION ===== */
+        .download { background: #1a1a1a; text-align: center; }
+        .platforms { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; margin-top: 2rem; }
+        .platform { text-align: center; transition: 0.3s; }
+        .platform i { font-size: 4rem; color: #4caf50; margin-bottom: 1rem; }
+        .platform:hover i { transform: scale(1.2); }
+        /* ===== FOOTER ===== */
+        footer {
+            background: #111; text-align: center; padding: 2rem;
+            border-top: 2px solid #4caf50; position: relative; z-index: 1;
+        }
+        footer p { color: #aaa; }
+        footer .socials a { color: #4caf50; margin: 0 1rem; font-size: 1.5rem; transition: 0.3s; }
+        footer .socials a:hover { color: #fff; }
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            nav ul { display: none; flex-direction: column; background: #1a1a1a; position: absolute; top: 60px; right: 0; width: 200px; padding: 1rem; }
+            nav ul.active { display: flex; }
+            .menu-toggle { display: flex; }
+            .hero h1 { font-size: 2rem; }
+        }
     </style>
 </head>
-<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center p-6">
+<body>
+    <!-- Hạt nền -->
+    <div class="particles" id="particles"></div>
 
-    <div class="max-w-md w-full gradient-bg p-8 rounded-3xl shadow-2xl text-center transform transition-all duration-500 hover:scale-105">
-        <!-- Icon -->
-        <div class="mb-6 flex justify-center">
-            <div class="bg-white/20 p-4 rounded-full">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
+    <!-- NAV -->
+    <nav>
+        <div class="logo">⛏️ Minecraft</div>
+        <ul id="nav-menu">
+            <li><a href="#home">Trang chủ</a></li>
+            <li><a href="#about">Giới thiệu</a></li>
+            <li><a href="#features">Tính năng</a></li>
+            <li><a href="#gallery">Thư viện</a></li>
+            <li><a href="#download">Tải game</a></li>
+        </ul>
+        <div class="menu-toggle" id="mobile-menu">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>MINECRAFT</h1>
+            <p>Xây dựng, khám phá, sinh tồn trong thế giới khối vuông bất tận.</p>
+            <a href="#download" class="btn">Tải ngay</a>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <h2 class="section-title">🌍 Giới thiệu</h2>
+        <p style="max-width:800px;margin:0 auto;text-align:center;color:#ccc;font-size:1.2rem;">
+            Minecraft là trò chơi sandbox huyền thoại, nơi bạn có thể xây dựng mọi thứ từ những khối vuông, chiến đấu với quái vật, khám phá hang động và vùng đất mới. Ra mắt năm 2011, đến nay Minecraft vẫn là một trong những tựa game bán chạy nhất mọi thời đại.
+        </p>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+        <h2 class="section-title">✨ Tính năng nổi bật</h2>
+        <div class="features-grid">
+            <div class="card">
+                <i class="fas fa-cubes"></i>
+                <h3>Sandbox vô hạn</h3>
+                <p>Thế giới rộng lớn 60 triệu khối, không giới hạn sáng tạo.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-dragon"></i>
+                <h3>Chiến đấu & Sinh tồn</h3>
+                <p>Đối mặt với quái vật, rồng Ender, và các thử thách sinh tồn.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-users"></i>
+                <h3>Chơi cùng bạn bè</h3>
+                <p>Multiplayer qua server, LAN, hoặc Realms.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-paint-brush"></i>
+                <h3>Mod & Skin</h3>
+                <p>Hàng triệu mod, skin, texture pack để tùy biến.</p>
             </div>
         </div>
+    </section>
 
-        <!-- Tiêu đề -->
-        <h1 class="text-3xl font-extrabold mb-4">Chào mừng bạn!</h1>
-        <p class="text-white/80 mb-8 font-light">
-            Chào mừng bạn đã ghé thăm trang web của chúng tôi. Chúng tôi hy vọng bạn có một trải nghiệm tuyệt vời tại đây.
-        </p>
+    <!-- GALLERY -->
+    <section id="gallery">
+        <h2 class="section-title">📸 Thư viện ảnh</h2>
+        <div class="gallery-grid">
+            <img src="https://i.imgur.com/4gDcvZ1.jpg" alt="Minecraft 1">
+            <img src="https://i.imgur.com/x0G7f0b.jpg" alt="Minecraft 2">
+            <img src="https://i.imgur.com/fK7cJkE.jpg" alt="Minecraft 3">
+            <img src="https://i.imgur.com/ywL6tKf.jpg" alt="Minecraft 4">
+        </div>
+    </section>
 
-        <!-- Nút hành động -->
-        <button onclick="alert('Cảm ơn bạn đã nhấn nút!')" class="w-full bg-white text-purple-900 font-bold py-3 rounded-xl shadow-lg hover:bg-gray-100 transition duration-300">
-            Khám phá ngay
-        </button>
+    <!-- DOWNLOAD -->
+    <section class="download" id="download">
+        <h2 class="section-title">📥 Tải Minecraft</h2>
+        <div class="platforms">
+            <div class="platform">
+                <i class="fab fa-windows"></i>
+                <p>Windows</p>
+                <a href="https://www.minecraft.net/en-us/download" class="btn" style="padding:0.5rem 1.5rem;">Tải về</a>
+            </div>
+            <div class="platform">
+                <i class="fab fa-android"></i>
+                <p>Android</p>
+                <a href="https://play.google.com/store/apps/details?id=com.mojang.minecraftpe" class="btn" style="padding:0.5rem 1.5rem;">Google Play</a>
+            </div>
+            <div class="platform">
+                <i class="fab fa-apple"></i>
+                <p>iOS</p>
+                <a href="https://apps.apple.com/us/app/minecraft/id479516143" class="btn" style="padding:0.5rem 1.5rem;">App Store</a>
+            </div>
+        </div>
+    </section>
 
-        <!-- Footer -->
-        <p class="mt-6 text-xs text-white/50">© 2026 Bản quyền thuộc về Hệ thống</p>
-    </div>
+    <!-- FOOTER -->
+    <footer>
+        <div class="socials">
+            <a href="#"><i class="fab fa-discord"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p>&copy; 2026 Minecraft Fan Page. Không phải trang chính thức của Mojang.</p>
+    </footer>
 
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu').addEventListener('click', () => {
+            document.getElementById('nav-menu').classList.toggle('active');
+        });
+
+        // Particles background
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const size = Math.random() * 80 + 20;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = Math.random() * 15 + 10 + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
 </body>
 </html>
-
